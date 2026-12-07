@@ -230,7 +230,6 @@ if(INFINICCL_BUILD_DEEPSEEK_TP8_TUNER)
     endif()
     add_library(infini_deepseek_tp8_tuner SHARED benchmarks/hygon/deepseek_tp8_tuner.cpp)
     target_include_directories(infini_deepseek_tp8_tuner PRIVATE ${NCCL_INC})
-    install(TARGETS infini_deepseek_tp8_tuner LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
 endif()
 
 
@@ -292,6 +291,10 @@ file(CHMOD "${CMAKE_BINARY_DIR}/icclrun"
 
 # For Production/System Install
 include(GNUInstallDirs)
+
+if(TARGET infini_deepseek_tp8_tuner)
+    install(TARGETS infini_deepseek_tp8_tuner LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+endif()
 
 # Install the library and record it in an export set so that downstream
 # projects can pull in `InfiniCCL::infiniccl` via `find_package(InfiniCCL)`.
